@@ -1,0 +1,40 @@
+<h2>Lista de Tenistas</h2>
+
+<div *ngFor="let tenista of tenistas">
+    <h3>{{tenista.nombre}}</h3>
+    <p>Nacionalidad: {{tenista.nacionalidad}}</p>
+    <p>Grand Slams: {{tenista.numeroGrandSlams}}</p>
+    <p>Peso: {{tenista.peso}}</p>
+    <p>Altura: {{tenista.altura}}</p>
+    <p>Golpe Dominante: {{tenista.golpeDominante}}</p>
+    <button (click)="editarTenistas(tenista)">Editar</button>
+    <button (click)="eliminarTenistas(tenista.id)">Eliminar</button>
+</div>
+
+<div>
+    <h3>Estadísticas Generales</h3>
+    <p>Tenistas más alto: {{tenistaAlto?.nombre}}</p>
+    <p>Tenistas con más Grand Slams: {{tenistaMasGrandSlams?.nombre}}</p>
+</div>
+
+<div>
+    <button (click)="mostrarTenistasSinSlams()">Tenistas Sin Grand Slams</button>
+</div>
+
+<div *ngIf="editSinSlams">
+    <h3>Tenistas Sin Grand Slams</h3>
+    <div *ngFor="let tenista of tenistasSinSlams">
+        <h3>{{tenista.nombre}}</h3>
+    </div>
+</div>
+
+<div>
+    <h3>{{editMode ? 'Editar' : 'Formulario'}}</h3>
+    <input type="text" [(ngModel)]="nombre" placeholder="Nadal">
+    <input type="text" [(ngModel)]="nacionalidad" placeholder="España">
+    <input type="number" [(ngModel)]="numeroGrandSlams" placeholder="35">
+    <input type="number" [(ngModel)]="peso" placeholder="75">
+    <input type="number" [(ngModel)]="altura" placeholder="178">
+    <input type="text" [(ngModel)]="golpeDominante" placeholder="Revés">
+    <button (click)="guardarTenistas()">Enviar</button>
+</div>
